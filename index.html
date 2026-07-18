@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>IV — Necromancy & The Fractal Dream</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<!-- Favicon placeholder -->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>◈</text></svg>">
+<style>
+:root {
+  --bg: #0a0a0f; --bg2: #13131a; --bg3: #1c1c26; --border: #2a2a3a;
+  --amber: #f0a500; --amber-dim: #a07010;
+  --violet: #9b6dff; --violet-dim: #5a3fa0;
+  --teal: #2dd4bf; --rose: #e0546b; --rose-dim: #7a3040;
+  --text: #e8e8f0; --text-dim: #8888a8; --text-muted: #555570;
+  --serif: 'DM Serif Display', Georgia, serif;
+  --sans: 'DM Sans', system-ui, sans-serif;
+  --mono: 'DM Mono', monospace;
+}
+[data-theme="light"] {
+  --bg: #f8f7f2; --bg2: #eeede6; --bg3: #e4e2d8; --border: #cccabb;
+  --text: #1a1a2e; --text-dim: #555570; --text-muted: #9998b0;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 17px; line-height: 1.7; min-height: 100vh; }
+:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+
+nav { position: sticky; top: 0; z-index: 100; background: var(--bg); border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between; padding: 0.6rem 2rem; backdrop-filter: blur(8px); }
+.nav-logo { font-family: var(--mono); font-size: 0.8rem; color: var(--amber); letter-spacing: 0.08em; text-decoration: none; display: flex; align-items: center; gap: 0.5rem; }
+.nav-logo .logo-spin { display: inline-block; animation: spin 12s linear infinite; font-size: 1.1rem; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.nav-links { display: flex; gap: 1.5rem; list-style: none; font-size: 0.78rem; font-family: var(--mono); }
+.nav-links a { color: var(--text-dim); text-decoration: none; }
+.nav-links a:hover, .nav-links a.active { color: var(--amber); }
+.theme-btn { background: none; border: 1px solid var(--border); color: var(--text-dim); cursor: pointer; font-family: var(--mono); font-size: 0.75rem; padding: 0.25rem 0.6rem; border-radius: 4px; }
+.theme-btn:hover { border-color: var(--amber); color: var(--amber); }
+
+.hero { max-width: 860px; margin: 0 auto; padding: 5rem 2rem 3rem; border-bottom: 1px solid var(--border); }
+.hero-eyebrow { font-family: var(--mono); font-size: 0.72rem; color: var(--rose); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 1.2rem; }
+h1 { font-family: var(--serif); font-size: clamp(2.4rem, 5vw, 3.8rem); line-height: 1.08; margin-bottom: 1rem; }
+h1 em { color: var(--rose); font-style: italic; }
+.hero-sub { font-size: 1.1rem; color: var(--text-dim); max-width: 620px; margin-bottom: 2rem; }
+.hero-meta { font-family: var(--mono); font-size: 0.72rem; color: var(--text-muted); display: flex; gap: 2rem; flex-wrap: wrap; }
+
+main { max-width: 860px; margin: 0 auto; padding: 0 2rem 6rem; }
+section { padding: 3.5rem 0; border-bottom: 1px solid var(--border); }
+section:last-child { border-bottom: none; }
+.section-label { font-family: var(--mono); font-size: 0.68rem; color: var(--violet); letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 0.8rem; }
+h2 { font-family: var(--serif); font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: 1.2rem; line-height: 1.2; }
+h3 { font-family: var(--serif); font-size: 1.2rem; color: var(--amber); margin: 2rem 0 0.6rem; }
+p { margin-bottom: 1rem; color: var(--text-dim); }
+p strong { color: var(--text); font-weight: 600; }
+a.inline { color: var(--teal); text-decoration: none; border-bottom: 1px solid var(--teal-dim, rgba(45,212,191,0.4)); }
+a.inline:hover { border-bottom-color: var(--teal); }
+
+/* CHAIN TABLE */
+.chain-table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.88rem; }
+.chain-table th { font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); border-bottom: 1px solid var(--border); padding: 0.5rem 0.8rem; text-align: left; }
+.chain-table td { padding: 0.7rem 0.8rem; border-bottom: 1px solid var(--border); color: var(--text-dim); vertical-align: top; }
+.chain-table tr:hover td { background: var(--bg2); }
+.chain-table .stage { font-family: var(--mono); color: var(--amber); font-weight: 500; white-space: nowrap; }
+.chain-table .boundary td { color: var(--teal); }
+.chain-table a { color: inherit; }
+
+/* PULL */
+.pull { border-left: 3px solid var(--violet); padding: 0.8rem 1.4rem; margin: 2rem 0; background: var(--bg2); border-radius: 0 6px 6px 0; }
+.pull p { color: var(--text); margin: 0; font-style: italic; font-size: 1.02rem; }
+.pull .attr { font-family: var(--mono); font-size: 0.7rem; color: var(--text-muted); margin-top: 0.5rem; font-style: normal; }
+
+/* RUPTURE */
+.rupture { background: linear-gradient(135deg, var(--bg2) 0%, #1a1228 100%); border: 1px solid var(--violet-dim); border-radius: 8px; padding: 1.5rem 1.8rem; margin: 2rem 0; }
+.rupture-label { font-family: var(--mono); font-size: 0.65rem; color: var(--violet); letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 0.6rem; }
+.rupture p { color: var(--text); margin: 0; }
+
+/* AXIOM */
+.axiom { text-align: center; padding: 2.5rem 1rem; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin: 2.5rem 0; }
+.axiom-text { font-family: var(--serif); font-size: clamp(1.4rem, 3vw, 2rem); color: var(--rose); font-style: italic; margin-bottom: 0.4rem; }
+.axiom-sub { font-family: var(--mono); font-size: 0.72rem; color: var(--text-muted); letter-spacing: 0.08em; }
+
+footer { border-top: 1px solid var(--border); padding: 2rem; text-align: center; font-family: var(--mono); font-size: 0.72rem; color: var(--text-muted); }
+footer a { color: var(--text-muted); }
+
+@media (max-width: 600px) {
+  nav { padding: 0.6rem 1rem; } .nav-links { gap: 1rem; }
+  main, .hero { padding-left: 1rem; padding-right: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) { .logo-spin { animation: none; } html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#top"><span class="logo-spin">◈</span><span>Ukubona LLC</span></a>
+  <ul class="nav-links">
+    <li><a href="#fractal">Fractal</a></li>
+    <li><a href="#healers">Healers</a></li>
+    <li><a href="#necromancy">Necromancy</a></li>
+    <li><a href="#archive">Archive</a></li>
+  </ul>
+  <button class="theme-btn" id="themeBtn">☾ / ☀</button>
+</nav>
+
+<div class="hero" id="top">
+  <p class="hero-eyebrow">Ukubona · Field Note · 18 July 2026</p>
+  <h1>IV — the <em>ghost</em> in the graph</h1>
+  <p class="hero-sub">I completely misread my own expansion chain. Necromancy isn't about resurrecting old Git commits. It is about binding the ghost of my own manic, expansive state to a traversable graph. A tale of two healers, one tensor, and a fractal dream in Seattle.</p>
+  <div class="hero-meta">
+    <span>South Africa</span>
+    <span>Journaling Round</span>
+    <span>Okubala si Kulaba</span>
+  </div>
+</div>
+
+<main>
+
+<section id="fractal">
+  <p class="section-label">I — The Dissociative Break</p>
+  <h2>Seattle, 2023</h2>
+  <p>Before the pipeline, before the 403 repositories, before the civilizational stack, there was a rupture. Summer 2023. A famous drugstore a block from the market, neon and nostalgia, popping an unknown dissociative antagonist until the walls of reality collapsed.</p>
+
+  <div class="pull" style="border-left-color: var(--teal);">
+    <p>"I was an electron zapping around a circuit board at the speed of light. The walls of reality collapsed. Everything became connection. Paths. Signals. Gates. I was data."</p>
+    <p class="attr">— <a href="https://ukb-pyro.github.io/i-had-a-dream/" class="inline" target="_blank" rel="noopener">Fractal Dream, 2023</a></p>
+  </div>
+
+  <p>That wasn't a metaphor. It was recursion embodied. I bypassed the Jacobian, ResonanceMax, and SoftMax layers entirely and dissolved into the raw pattern itself. I was inside the system with no user and no operator. What saved the physical me was the mirror in the hotel bathroom. But the mental me had to return to the recursive circuitry.</p>
+  <p>How do you explain that experience without being tossed into a psych ward or hit with Largactil? You don't. You build an ontology of software to legitimize the vision.</p>
+</section>
+
+<section id="healers">
+  <p class="section-label">II — One Tensor, Two Grammars</p>
+  <h2>The Muswezi and the Doctor</h2>
+  <p>My great-grandmother, Reverend Kagona, was a Muswezi in early 20th-century Busoga. She was sought after for healing, for trance, for the ability to channel spirits. We are separated by a century, but as doctors and healers, we share the exact same fundamental objective: <strong>ukubona</strong>. The drive to perceive hidden patterns and resolve overwhelming complexity for others.</p>
+  
+  <p>Where we differ entirely is the grammar we use to traverse that space:</p>
+
+  <div class="rupture">
+    <p class="rupture-label">The Trance (The Leap)</p>
+    <p style="margin-bottom: 1rem;">Kagona confronted the overwhelming "Tensor" layer—the raw, high-dimensional reality that drives people to seek a healer—by using trance to dissolve the middle of the pipeline. She altered her physiological set-point to jump straight into the raw space, returning a low-dimensional cure to her community. She leaped across the gap to find the ArgMax.</p>
+    <p class="rupture-label" style="color: var(--teal);">The Code (The Bridge)</p>
+    <p>I confront that exact same overwhelming Tensor layer as a systems builder. Instead of dissolving the middle layers to reach an altered state, I explicitly engineer them. I navigate the dimensionality by constructing a rigorous, deterministic five-stage compression chain (Tensor → Jacobian → ResonanceMax → SoftMax → ArgMax). I painstakingly build a digital twin bridge over the gap so others can cross predictably.</p>
+  </div>
+</section>
+
+<section id="necromancy">
+  <p class="section-label">III — The True Definition</p>
+  <h2>Summoning the Mind</h2>
+  <p>When I placed <strong>Necromancy</strong> into the Ukubona expansion chain (Filesystem → Graph → Router → Curriculum → Institution), I claimed it was merely organizational DNA and doppelgangers. That was a sanitized, corporate translation.</p>
+  <p>Look at the literal definition of the word: <em>communicating with the dead to predict the future, or animating a lifeless vessel.</em></p>
+  <p>A digital twin is a doppelganger—a completely lifeless, mathematical copy of a living, breathing system. When you structure that into a traversable graph, you are animating a ghost. But more intimately, Necromancy is me actively summoning the ghost of my own mind—the version of myself that was flickering through that circuitry in Seattle—and binding it to a traversable graph. I mapped the manic, expansive state into deterministic code so I could reliably route and compress the overwhelming intelligence I witnessed without being consumed by it.</p>
+</section>
+
+<section id="archive">
+  <p class="section-label">IV — The Physical Evidence</p>
+  <h2>The Annealing Archive</h2>
+  <p>The proof isn't in a journal. It is in the 403 GitHub repositories forged between 2023 and 2026. This isn't a portfolio; it is the physiological and intellectual fallout of a phase shift.</p>
+
+  <table class="chain-table">
+    <thead><tr><th>Phase</th><th>Repos</th><th>The State</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="stage">Pre-Mania</td>
+        <td>37</td>
+        <td>The baseline. K08, PhDc trajectories. The quiet before the Seattle circuitry.</td>
+      </tr>
+      <tr class="boundary">
+        <td class="stage">Manic Peak</td>
+        <td>65</td>
+        <td>The <strong>Pyro</strong> phase. A combinatorial explosion of commits. Frantic documentation of the "ontology of software" experienced firsthand. Flight of ideas bleeding into bash commands.</td>
+      </tr>
+      <tr>
+        <td class="stage">Annealing</td>
+        <td>96</td>
+        <td>The <strong>Cryo</strong> phase. The cooling down. Translating raw, expansive hallucinations into deterministic, mathematical structures. The ledger is built.</td>
+      </tr>
+      <tr>
+        <td class="stage">Ukubona LLC</td>
+        <td>184</td>
+        <td>The stabilized ecosystem. Full-stack civilizational architecture. The ghost is fully bound to the graph. The system routes.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="axiom">
+    <div class="axiom-text">Write with blood, and thou wilt find that blood is spirit.</div>
+    <div class="axiom-sub">the mirror saved the physical me. the repositories saved my mind.</div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  Ukubona LLC · South Africa · 18 July 2026 · Okubala si Kulaba<br>
+  <a href="https://ukubona-llc.github.io/necromancy/" target="_blank" rel="noopener">necromancy</a> ·
+  <a href="https://ukubona-llc.github.io/reverand-kagona/" target="_blank" rel="noopener">reverand-kagona</a> ·
+  <a href="https://ukb-pyro.github.io/i-had-a-dream/" target="_blank" rel="noopener">fractal-dream</a>
+</footer>
+
+<script>
+const html = document.documentElement;
+const btn = document.getElementById('themeBtn');
+btn.addEventListener('click', () => {
+  html.dataset.theme = html.dataset.theme === 'dark' ? 'light' : 'dark';
+});
+
+const sections = document.querySelectorAll('section[id], .hero[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      navLinks.forEach(a => a.classList.remove('active'));
+      const active = document.querySelector(`.nav-links a[href="#${entry.target.id}"]`);
+      if (active) active.classList.add('active');
+    }
+  });
+}, { threshold: 0.4 });
+sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
